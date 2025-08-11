@@ -4,7 +4,7 @@ import time
 import random
 
 SPLUNK_HEC_URL = "https://splunk:8088/services/collector"
-SPLUNK_HEC_TOKEN = "f7a7b712-296b-468b-8c7c-2890ed314c42"  # Thay bằng token của bạn
+SPLUNK_HEC_TOKEN = "your-token"  # Thay bằng token của bạn
 
 headers = {
     "Authorization": f"Splunk {SPLUNK_HEC_TOKEN}"
