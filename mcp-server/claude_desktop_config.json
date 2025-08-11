@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "splunk": {
+      "command": "python3.11",
+      "args": [
+        "/Users/datnlq/Data/Master/IOT/Deadline2/mcp-splunk/mcp-server/server.py"
+      ]
+    }
+  }
+}

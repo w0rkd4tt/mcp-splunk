@@ -1,0 +1,25 @@
+version: "3.8"
+services:
+  splunk:
+    image: splunk/splunk:latest
+    container_name: splunk
+    environment:
+      - SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com
+      - SPLUNK_START_ARGS=--accept-license
+      - SPLUNK_PASSWORD=ChangeMe123!
+    ports:
+      - "8000:8000"  # Web UI
+      - "8088:8088"  # HEC
+      - "8089:8089"  # REST API (Management Port)
+    platform: linux/amd64
+    restart: unless-stopped
+
+  sim-iot:
+    image: python:3.11-slim
+    container_name: sim-iot
+    depends_on:
+      - splunk
+    working_dir: /app
+    volumes:
+      - ./app:/app
+    command: sh -c "pip install requests && python sim_iot.py"
